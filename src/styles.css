@@ -1,0 +1,499 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Harry White Creativity
+ * Dark slate & liquid-platinum design system.
+ * Colors use OKLCH.
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-platinum: var(--platinum);
+  --color-steel: var(--steel);
+
+  --font-display: "Manrope", system-ui, sans-serif;
+  --font-sans: "Manrope", system-ui, sans-serif;
+}
+
+/* Artistic colours */
+
+@theme {
+  --color-leaf: oklch(0.64 0.21 145);
+  --color-clay: oklch(0.68 0.2 45);
+  --color-sky: oklch(0.66 0.19 235);
+  --color-sun: oklch(0.81 0.19 85);
+  --color-rose: oklch(0.67 0.24 355);
+  --color-violet: oklch(0.6 0.23 305);
+  --color-teal: oklch(0.7 0.16 190);
+}
+
+/* Main colour system */
+
+:root {
+  --radius: 0.75rem;
+
+  --background: oklch(0.99 0.012 95);
+  --foreground: oklch(0.25 0.02 260);
+
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.25 0.02 260);
+
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.25 0.02 260);
+
+  --primary: oklch(0.55 0.2 150);
+  --primary-foreground: oklch(0.99 0.004 95);
+
+  --secondary: oklch(0.94 0.05 120);
+  --secondary-foreground: oklch(0.3 0.03 150);
+
+  --muted: oklch(0.96 0.008 100);
+  --muted-foreground: oklch(0.5 0.02 260);
+
+  --accent: oklch(0.93 0.07 60);
+  --accent-foreground: oklch(0.32 0.06 45);
+
+  --destructive: oklch(0.58 0.2 25);
+  --destructive-foreground: oklch(0.99 0 0);
+
+  --border: oklch(0.88 0.01 100);
+  --input: oklch(0.88 0.01 100);
+  --ring: oklch(0.55 0.15 150);
+
+  --platinum: oklch(0.28 0.02 260);
+  --steel: oklch(0.52 0.12 150);
+
+  --gradient-chrome: linear-gradient(
+    95deg,
+    oklch(0.6 0.16 150) 0%,
+    oklch(0.65 0.16 45) 35%,
+    oklch(0.62 0.14 235) 65%,
+    oklch(0.64 0.18 350) 100%
+  );
+
+  --gradient-aurora: linear-gradient(
+    120deg,
+    oklch(0.64 0.21 145) 0%,
+    oklch(0.7 0.16 190) 25%,
+    oklch(0.66 0.19 235) 45%,
+    oklch(0.6 0.23 305) 65%,
+    oklch(0.67 0.24 355) 82%,
+    oklch(0.68 0.2 45) 100%
+  );
+
+  --gradient-veil: linear-gradient(
+    180deg,
+    oklch(1 0 0 / 0) 0%,
+    oklch(1 0 0 / 0.75) 60%,
+    oklch(1 0 0 / 0.95) 100%
+  );
+
+  --shadow-lift:
+    0 16px 40px -22px oklch(0.3 0.04 260 / 0.35);
+
+  --shadow-chrome:
+    0 0 30px -12px oklch(0.6 0.16 150 / 0.3);
+}
+
+/* Base */
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  input,
+  textarea,
+  select,
+  button {
+    font: inherit;
+  }
+
+  button,
+  select {
+    cursor: pointer;
+  }
+}
+
+/* Mobile typography */
+
+@media (max-width: 640px) {
+  h1 {
+    font-size: clamp(2.25rem, 11vw, 3.35rem);
+  }
+
+  h2 {
+    font-size: clamp(1.65rem, 8vw, 2.25rem);
+  }
+
+  table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+}
+
+/* Chrome / liquid-metal text */
+
+@utility text-chrome {
+  background-image: var(--gradient-chrome);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: chrome-sweep 9s linear infinite;
+}
+
+/* Cards */
+
+@utility surface-card {
+  background-color: var(--color-card);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-lift);
+}
+
+/* Artistic effects */
+
+@utility splash-ink {
+  opacity: 0.9;
+  mask-image: linear-gradient(
+    180deg,
+    black 45%,
+    transparent 100%
+  );
+}
+
+@utility veil {
+  background-image: var(--gradient-veil);
+}
+
+@utility hairline {
+  background-image: linear-gradient(
+    90deg,
+    transparent,
+    var(--color-border),
+    transparent
+  );
+}
+
+@utility marquee-mask {
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    black 8%,
+    black 92%,
+    transparent
+  );
+}
+
+/* Marquee */
+
+@utility animate-marquee {
+  animation: marquee var(--marquee-duration, 40s) linear infinite;
+}
+
+@utility animate-marquee-reverse {
+  animation: marquee var(--marquee-duration, 40s) linear infinite reverse;
+}
+
+/* Page entrance */
+
+@utility animate-rise {
+  animation: rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Animations */
+
+@keyframes chrome-sweep {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  100% {
+    background-position: 220% 50%;
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Pause marquee when hovered */
+
+.group\/marquee:hover .animate-marquee,
+.group\/marquee:hover .animate-marquee-reverse {
+  animation-play-state: paused;
+}
+
+/* International phone input */
+
+.phone-input {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 36px;
+
+  padding: 0 0.75rem;
+
+  border: 1px solid var(--color-input);
+  border-radius: 0.375rem;
+
+  background-color: var(--color-background);
+
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.phone-input:focus-within {
+  border-color: var(--color-ring);
+  box-shadow: 0 0 0 1px var(--color-ring);
+}
+
+.phone-input .PhoneInputCountry {
+  display: flex;
+  align-items: center;
+  margin-right: 0.5rem;
+}
+
+.phone-input .PhoneInputCountrySelect {
+  border: 0;
+  outline: none;
+  background: transparent;
+}
+
+.phone-input .PhoneInputCountryIcon {
+  width: 1.5rem;
+  height: 1rem;
+}
+
+.phone-input .PhoneInputCountrySelectArrow {
+  margin-left: 0.35rem;
+}
+
+.phone-input .PhoneInputInput {
+  min-width: 0;
+  flex: 1;
+
+  border: 0;
+  outline: none;
+
+  background: transparent;
+  color: var(--color-foreground);
+
+  font-size: 0.875rem;
+}
+
+.phone-input .PhoneInputInput::placeholder {
+  color: var(--color-muted-foreground);
+  opacity: 0.8;
+}
+
+.phone-input .PhoneInputInput:focus {
+  outline: none;
+}
+
+/* ------------------------------------------------------------------
+ * Artistic layer — painterly colour washes and rainbow accents
+ * ------------------------------------------------------------------ */
+
+@layer base {
+  body {
+    background-image:
+      radial-gradient(52rem 34rem at 8% -8%, oklch(0.64 0.21 145 / 0.14), transparent 60%),
+      radial-gradient(46rem 30rem at 96% 4%, oklch(0.67 0.24 355 / 0.13), transparent 62%),
+      radial-gradient(40rem 30rem at 18% 68%, oklch(0.66 0.19 235 / 0.11), transparent 60%),
+      radial-gradient(44rem 32rem at 88% 92%, oklch(0.81 0.19 85 / 0.14), transparent 62%);
+    background-attachment: fixed;
+  }
+
+  ::selection {
+    background-color: oklch(0.81 0.19 85 / 0.4);
+  }
+}
+
+@utility text-aurora {
+  background-image: var(--gradient-aurora);
+  background-size: 260% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: chrome-sweep 12s linear infinite;
+}
+
+@utility paint-wash {
+  background-image:
+    radial-gradient(28rem 20rem at 12% 0%, oklch(0.64 0.21 145 / 0.16), transparent 65%),
+    radial-gradient(26rem 18rem at 88% 100%, oklch(0.6 0.23 305 / 0.14), transparent 65%);
+}
+
+@utility rainbow-rule {
+  height: 3px;
+  border: 0;
+  border-radius: 999px;
+  background-image: var(--gradient-aurora);
+}
+
+@utility card-art {
+  position: relative;
+  background-color: var(--color-card);
+  border: 1px solid transparent;
+  border-radius: var(--radius-2xl);
+  background-image:
+    linear-gradient(var(--color-card), var(--color-card)),
+    var(--gradient-aurora);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  box-shadow: var(--shadow-lift);
+  transition:
+    transform 300ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 300ms ease;
+}
+
+@utility card-art-hover {
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow:
+      var(--shadow-lift),
+      0 0 34px -14px oklch(0.6 0.23 305 / 0.5);
+  }
+}
+
+@utility swatch-row {
+  display: flex;
+  gap: 0.35rem;
+
+  & > span {
+    width: 1.1rem;
+    height: 1.1rem;
+    border-radius: 999px;
+  }
+}
+
+/* Colourful, painterly image frames */
+
+@utility frame-art {
+  overflow: hidden;
+  border-radius: var(--radius-2xl);
+  box-shadow:
+    0 18px 44px -26px oklch(0.3 0.04 260 / 0.45),
+    0 0 0 1px oklch(0.66 0.19 235 / 0.14);
+
+  & img {
+    transition:
+      transform 700ms cubic-bezier(0.16, 1, 0.3, 1),
+      filter 500ms ease;
+  }
+
+  &:hover img {
+    transform: scale(1.05);
+    filter: saturate(1.25) contrast(1.05);
+  }
+}
+
+/* Colour-cycling underline for links */
+
+@utility link-art {
+  background-image: var(--gradient-aurora);
+  background-size: 100% 2px;
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  transition: background-size 250ms ease;
+
+  &:hover {
+    background-size: 100% 3px;
+  }
+}
+
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+
+  50% {
+    transform: translateY(-14px) rotate(2deg);
+  }
+}
+
+@utility animate-float {
+  animation: float-slow 9s ease-in-out infinite;
+}
